@@ -35,7 +35,7 @@ class PHPExcel_Writer_Excel2007_StringTable extends PHPExcel_Writer_Excel2007_Wr
      * @return     string[]                 String table for worksheet
      * @throws     PHPExcel_Writer_Exception
      */
-    public function createStringTable($pSheet = null, $pExistingTable = null)
+    public function createStringTable($pSheet, $pExistingTable)
     {
         if ($pSheet !== null) {
             // Create string lookup table
@@ -58,7 +58,7 @@ class PHPExcel_Writer_Excel2007_StringTable extends PHPExcel_Writer_Excel2007_Wr
                 if (!is_object($cellValue) &&
                     ($cellValue !== null) &&
                     $cellValue !== '' &&
-                    !isset($aFlippedStringTable[$cellValue]) &&
+                    !isset($aFlippedStringTable[intval($cellValue)]) &&
                     ($cell->getDataType() == PHPExcel_Cell_DataType::TYPE_STRING || $cell->getDataType() == PHPExcel_Cell_DataType::TYPE_STRING2 || $cell->getDataType() == PHPExcel_Cell_DataType::TYPE_NULL)) {
                         $aStringTable[] = $cellValue;
                         $aFlippedStringTable[$cellValue] = true;
@@ -83,7 +83,7 @@ class PHPExcel_Writer_Excel2007_StringTable extends PHPExcel_Writer_Excel2007_Wr
      * @return     string         XML Output
      * @throws     PHPExcel_Writer_Exception
      */
-    public function writeStringTable($pStringTable = null)
+    public function writeStringTable($pStringTable)
     {
         if ($pStringTable !== null) {
             // Create XML writer
@@ -115,7 +115,7 @@ class PHPExcel_Writer_Excel2007_StringTable extends PHPExcel_Writer_Excel2007_Wr
                     $objWriter->writeRawData($textToWrite);
                     $objWriter->endElement();
                 } elseif ($textElement instanceof PHPExcel_RichText) {
-                    $this->writeRichText($objWriter, $textElement);
+                    $this->writeRichText($objWriter, $textElement, "");
                 }
 
                 $objWriter->endElement();
@@ -137,12 +137,12 @@ class PHPExcel_Writer_Excel2007_StringTable extends PHPExcel_Writer_Excel2007_Wr
      * @param     string                        $prefix            Optional Namespace prefix
      * @throws     PHPExcel_Writer_Exception
      */
-    public function writeRichText(PHPExcel_Shared_XMLWriter $objWriter = null, PHPExcel_RichText $pRichText = null, $prefix = null)
+    public function writeRichText(PHPExcel_Shared_XMLWriter $objWriter, PHPExcel_RichText $pRichText, $prefix)
     {
         if ($prefix !== null) {
             $prefix .= ':';
         }
-            
+
         // Loop through rich text elements
         $elements = $pRichText->getRichTextElements();
         foreach ($elements as $element) {
@@ -221,7 +221,7 @@ class PHPExcel_Writer_Excel2007_StringTable extends PHPExcel_Writer_Excel2007_Wr
      * @param     string                        $prefix            Optional Namespace prefix
      * @throws     PHPExcel_Writer_Exception
      */
-    public function writeRichTextForCharts(PHPExcel_Shared_XMLWriter $objWriter = null, $pRichText = null, $prefix = null)
+    public function writeRichTextForCharts(PHPExcel_Shared_XMLWriter $objWriter, $pRichText, $prefix)
     {
         if (!$pRichText instanceof PHPExcel_RichText) {
             $textRun = $pRichText;
@@ -232,7 +232,7 @@ class PHPExcel_Writer_Excel2007_StringTable extends PHPExcel_Writer_Excel2007_Wr
         if ($prefix !== null) {
             $prefix .= ':';
         }
-            
+
         // Loop through rich text elements
         $elements = $pRichText->getRichTextElements();
         foreach ($elements as $element) {

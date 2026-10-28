@@ -61,7 +61,7 @@ class PHPExcel_HashTable
      * @param    PHPExcel_IComparable[] $pSource    Source array to create HashTable from
      * @throws    PHPExcel_Exception
      */
-    public function addFromSource($pSource = null)
+    public function addFromSource($pSource)
     {
         // Check if an array was passed
         if ($pSource == null) {
@@ -81,7 +81,7 @@ class PHPExcel_HashTable
      * @param    PHPExcel_IComparable $pSource    Item to add
      * @throws    PHPExcel_Exception
      */
-    public function add(PHPExcel_IComparable $pSource = null)
+    public function add(PHPExcel_IComparable $pSource)
     {
         $hash = $pSource->getHashCode();
         if (!isset($this->items[$hash])) {
@@ -96,7 +96,7 @@ class PHPExcel_HashTable
      * @param    PHPExcel_IComparable $pSource    Item to remove
      * @throws    PHPExcel_Exception
      */
-    public function remove(PHPExcel_IComparable $pSource = null)
+    public function remove(PHPExcel_IComparable $pSource)
     {
         $hash = $pSource->getHashCode();
         if (isset($this->items[$hash])) {

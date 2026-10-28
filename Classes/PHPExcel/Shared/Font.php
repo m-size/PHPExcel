@@ -128,6 +128,8 @@ class PHPExcel_Shared_Font
     const VERDANA_ITALIC                    = 'verdanai.ttf';
     const VERDANA_BOLD_ITALIC               = 'verdanaz.ttf';
 
+    const MS_GOTHIC                         = 'msgothic.ttf';
+
     /**
      * AutoSize method
      *
@@ -162,6 +164,18 @@ class PHPExcel_Shared_Font
              9 => array('px' => 64, 'width' =>  9.14062500),
             10 => array('px' => 64, 'width' =>  9.14062500),
         ),
+        'ＭＳ Ｐゴシック' => array(
+            1 => array('px' => 24, 'width' => 12.00000000),
+            2 => array('px' => 24, 'width' => 12.00000000),
+            3 => array('px' => 32, 'width' => 10.66406250),
+            4 => array('px' => 32, 'width' => 10.66406250),
+            5 => array('px' => 40, 'width' => 10.00000000),
+            6 => array('px' => 48, 'width' =>  9.59765625),
+            7 => array('px' => 48, 'width' =>  9.59765625),
+            8 => array('px' => 56, 'width' =>  9.33203125),
+            9 => array('px' => 64, 'width' =>  9.14062500),
+           10 => array('px' => 64, 'width' =>  9.14062500),
+       ),
         'Msgothic' => array(
              1 => array('px' => 24, 'width' => 12.00000000),
              2 => array('px' => 24, 'width' => 12.00000000),
@@ -262,8 +276,15 @@ class PHPExcel_Shared_Font
      * @param     PHPExcel_Style_Font|NULL    $defaultFont    Font object
      * @return     integer        Column width
      */
-    public static function calculateColumnWidth(PHPExcel_Style_Font $font, $cellText = '', $rotation = 0, PHPExcel_Style_Font $defaultFont = null)
+    public static function calculateColumnWidth(PHPExcel_Style_Font $font, $cellText, $rotation, PHPExcel_Style_Font $defaultFont)
     {
+        if(empty($cellText)){
+            $cellText = '';
+        }
+        if(empty($rotation)){
+            $rotation = 0;
+        }
+
         // If it is rich text, use plain text
         if ($cellText instanceof PHPExcel_RichText) {
             $cellText = $cellText->getPlainText();
@@ -352,7 +373,7 @@ class PHPExcel_Shared_Font
      * @param int $rotation
      * @return int Text width in pixels (no padding added)
      */
-    public static function getTextWidthPixelsApprox($columnText, PHPExcel_Style_Font $font = null, $rotation = 0)
+    public static function getTextWidthPixelsApprox($columnText, PHPExcel_Style_Font $font, $rotation = 0)
     {
         $fontName = $font->getName();
         $fontSize = $font->getSize();
@@ -460,6 +481,9 @@ class PHPExcel_Shared_Font
                     $bold ? ($italic ? self::ARIAL_BOLD_ITALIC : self::ARIAL_BOLD)
                           : ($italic ? self::ARIAL_ITALIC : self::ARIAL)
                 );
+                break;
+            case 'ＭＳ Ｐゴシック':
+                $fontFile = self::MS_GOTHIC;
                 break;
             case 'Calibri':
                 $fontFile = (

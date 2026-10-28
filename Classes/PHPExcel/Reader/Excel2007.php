@@ -309,7 +309,7 @@ class PHPExcel_Reader_Excel2007 extends PHPExcel_Reader_Abstract implements PHPE
 
         // Sadly, some 3rd party xlsx generators don't use consistent case for filenaming
         //    so we need to load case-insensitively from the zip file
-        
+
         // Apache POI fixes
         $contents = $archive->getFromIndex(
             $archive->locateName($fileName, ZIPARCHIVE::FL_NOCASE)
@@ -1901,9 +1901,10 @@ class PHPExcel_Reader_Excel2007 extends PHPExcel_Reader_Abstract implements PHPE
         }
     }
 
-    private function parseRichText($is = null)
+    private function parseRichText($is)
     {
-        $value = new PHPExcel_RichText();
+
+        $value = new PHPExcel_RichText(null);
 
         if (isset($is->t)) {
             $value->createText(PHPExcel_Shared_String::ControlCharacterOOXML2PHP((string) $is->t));
