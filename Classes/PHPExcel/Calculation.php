@@ -2069,7 +2069,7 @@ class PHPExcel_Calculation
     );
 
 
-    public function __construct(PHPExcel $workbook)
+    public function __construct(?PHPExcel $workbook= null)
     {
         $this->delta = 1 * pow(10, 0 - ini_get('precision'));
 
@@ -2098,7 +2098,7 @@ class PHPExcel_Calculation
      *                                    or NULL to create a standalone claculation engine
      * @return PHPExcel_Calculation
      */
-    public static function getInstance(PHPExcel $workbook)
+    public static function getInstance(?PHPExcel $workbook= null)
     {
         if ($workbook !== null) {
             $instance = $workbook->getCalculationEngine();
