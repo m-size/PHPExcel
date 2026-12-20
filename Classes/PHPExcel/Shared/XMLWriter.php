@@ -116,7 +116,8 @@ class PHPExcel_Shared_XMLWriter extends XMLWriter
         }
 
         if (method_exists($this, 'writeRaw')) {
-            return $this->writeRaw(htmlspecialchars($text));
+            // return $this->writeRaw(htmlspecialchars($text));
+            return $this->writeRaw(htmlspecialchars($text, ENT_QUOTES | ENT_XML1, 'UTF-8'));
         }
 
         return $this->text($text);

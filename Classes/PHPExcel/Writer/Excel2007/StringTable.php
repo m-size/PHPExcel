@@ -139,8 +139,11 @@ class PHPExcel_Writer_Excel2007_StringTable extends PHPExcel_Writer_Excel2007_Wr
      */
     public function writeRichText(PHPExcel_Shared_XMLWriter $objWriter, PHPExcel_RichText $pRichText, $prefix)
     {
-        if ($prefix !== null) {
+
+        if ($prefix !== null && $prefix !== '') {
             $prefix .= ':';
+        } else {
+            $prefix = '';
         }
 
         // Loop through rich text elements
@@ -229,8 +232,10 @@ class PHPExcel_Writer_Excel2007_StringTable extends PHPExcel_Writer_Excel2007_Wr
             $pRichText->createTextRun($textRun);
         }
 
-        if ($prefix !== null) {
+        if ($prefix !== null && $prefix !== '') {
             $prefix .= ':';
+        } else {
+            $prefix = '';
         }
 
         // Loop through rich text elements
